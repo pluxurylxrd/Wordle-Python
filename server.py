@@ -31,6 +31,10 @@ class Wordle:
             return None
         
         word = word.upper()
+
+        if not isinstance(word, str) or len(word) != 5 or not word.isalpha():
+            return {'type': 'error', 'data': 'Слово должно состоять ровно из 5 букв'}
+
         secret_word = self.players[self.get_opponent(player)]
         
         if secret_word is None:
@@ -306,6 +310,10 @@ class Server:
             username = self.players[client_sock]['username']
             room_id = self.players[client_sock]['room_id']
             word = msg['data']
+
+            if not isinstance(word, str) or len(word) != 5 or not word.isalpha():
+                return {'type': 'error', 'data': 'Секретное слово должно состоять ровно из 5 букв'}
+
             if room_id not in self.rooms or not room_id:
                 return {'type': 'error', 'data': 'вы не находитесь в комнате'}
             room = self.rooms[room_id]

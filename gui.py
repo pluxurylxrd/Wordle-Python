@@ -160,12 +160,28 @@ class Wordle(QMainWindow):
     def make_guess(self):
         word = self.word_input.text().strip().upper()
 
+        if len(word) != self.word_length:
+            QMessageBox.warning(self, "Ошибка", f"Секретное слово должно состоять из 5 букв")
+            return
+        
+        if not word.isalpha():
+            QMessageBox.warning(self, "Ошибка", "Слово должно состоять только из букв")
+            return
+
         if self.thread1:
             self.thread1.send_msg('make_guess', word)
             self.word_input.clear()
     
     def set_secret_word(self):
         word = self.word_input.text().strip().upper()
+
+        if len(word) != self.word_length:
+            QMessageBox.warning(self, "Ошибка", f"Секретное слово должно состоять из 5 букв")
+            return
+        
+        if not word.isalpha():
+            QMessageBox.warning(self, "Ошибка", "Слово должно состоять только из букв")
+            return
 
         if self.thread1:
             self.thread1.send_msg('set_secret_word', word)
