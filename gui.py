@@ -2,7 +2,7 @@ import sys
 from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton, QTextEdit, QLabel, QMessageBox, QGridLayout, QFrame, QListWidget, QListWidgetItem, QTabWidget
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QColor
-from client3 import Client
+from client import Client
 
 class Wordle(QMainWindow):
     def __init__(self):
@@ -445,3 +445,4 @@ if __name__ == "__main__":
     window.show()
 
     sys.exit(app.exec())
+
